@@ -26,19 +26,20 @@ export function SettingsPanel({ settings, onChange }: SettingsPanelProps) {
   return (
     <Card className="shadow-material p-4 mb-6" data-testid="card-settings-panel">
       <h3 className="text-lg font-medium text-text-primary mb-4">HTML Output Settings</h3>
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="col-span-1 sm:col-span-2 lg:col-span-1">
           <Label className="block text-sm font-medium text-text-secondary mb-2">
-            Custom URL Name
+            HTML Title Name
           </Label>
           <Input
             type="text"
             value={settings.customUrl}
             onChange={(e) => handleChange("customUrl", e.target.value)}
             placeholder="babay"
-            className="w-full"
+            className="w-full bg-blue-50 border-blue-200 focus:border-blue-400"
             data-testid="input-custom-url"
           />
+          <p className="text-xs text-gray-500 mt-1">Will show as "{settings.customUrl || 'babay'} - HTML"</p>
         </div>
         <div>
           <Label className="block text-sm font-medium text-text-secondary mb-2">
