@@ -1,0 +1,90 @@
+import { Card } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+interface ConversionSettings {
+  cssFramework: "none" | "bootstrap" | "tailwind";
+  codeHighlighting: "none" | "prism" | "highlight";
+  theme: "default" | "github" | "minimal";
+}
+
+interface SettingsPanelProps {
+  settings: ConversionSettings;
+  onChange: (settings: ConversionSettings) => void;
+}
+
+export function SettingsPanel({ settings, onChange }: SettingsPanelProps) {
+  const handleChange = (key: keyof ConversionSettings, value: string) => {
+    onChange({
+      ...settings,
+      [key]: value,
+    });
+  };
+
+  return (
+    <Card className="shadow-material p-4 mb-6" data-testid="card-settings-panel">
+      <h3 className="text-lg font-medium text-text-primary mb-4">HTML Output Settings</h3>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <Label className="block text-sm font-medium text-text-secondary mb-2">
+            CSS Framework
+          </Label>
+          <Select
+            value={settings.cssFramework}
+            onValueChange={(value) => handleChange("cssFramework", value)}
+            data-testid="select-css-framework"
+          >
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder="Select CSS framework" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="none">None</SelectItem>
+              <SelectItem value="bootstrap">Bootstrap</SelectItem>
+              <SelectItem value="tailwind">Tailwind CSS</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        
+        <div>
+          <Label className="block text-sm font-medium text-text-secondary mb-2">
+            Code Highlighting
+          </Label>
+          <Select
+            value={settings.codeHighlighting}
+            onValueChange={(value) => handleChange("codeHighlighting", value)}
+            data-testid="select-code-highlighting"
+          >
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder="Select code highlighter" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="none">None</SelectItem>
+              <SelectItem value="prism">Prism.js</SelectItem>
+              <SelectItem value="highlight">Highlight.js</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        
+        <div>
+          <Label className="block text-sm font-medium text-text-secondary mb-2">
+            Theme
+          </Label>
+          <Select
+            value={settings.theme}
+            onValueChange={(value) => handleChange("theme", value)}
+            data-testid="select-theme"
+          >
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder="Select theme" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="default">Default</SelectItem>
+              <SelectItem value="github">GitHub</SelectItem>
+              <SelectItem value="minimal">Minimal</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+    </Card>
+  );
+}

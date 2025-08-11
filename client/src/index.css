@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(210 25% 7.8431%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(210 25% 7.8431%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(210 25% 7.8431%);
+  --primary: hsl(207.3 88.7% 42.7%);
+  --primary-foreground: hsl(0 0% 100%);
+  --primary-dark: hsl(208.8 79.3% 39.6%);
+  --primary-light: hsl(206.8 87.8% 61.8%);
+  --secondary: hsl(210 11.1% 26.1%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(210 40% 98%);
+  --muted-foreground: hsl(215.4 16.3% 46.9%);
+  --accent: hsl(210 40% 98%);
+  --accent-foreground: hsl(222.2 84% 4.9%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(210 40% 98%);
+  --border: hsl(214.3 31.8% 91.4%);
+  --input: hsl(214.3 31.8% 91.4%);
+  --ring: hsl(221.2 83.2% 53.3%);
+  --surface: hsl(210 40% 98%);
+  --success: hsl(122.4 39.4% 49.2%);
+  --error: hsl(0 84.2% 60.2%);
+  --text-primary: hsl(210 24% 12.9%);
+  --text-secondary: hsl(215.4 16.3% 46.9%);
+  --font-sans: 'Roboto', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', Monaco, Consolas, monospace;
+  --radius: 0.5rem;
+  --shadow-material: 0 2px 4px hsl(210 25% 7.8431% / 0.12), 0 0 6px hsl(210 25% 7.8431% / 0.04);
+  --shadow-material-lg: 0 8px 16px hsl(210 25% 7.8431% / 0.15), 0 0 8px hsl(210 25% 7.8431% / 0.06);
+}
+
+.dark {
+  --background: hsl(222.2 84% 4.9%);
+  --foreground: hsl(210 40% 98%);
+  --card: hsl(222.2 84% 4.9%);
+  --card-foreground: hsl(210 40% 98%);
+  --popover: hsl(222.2 84% 4.9%);
+  --popover-foreground: hsl(210 40% 98%);
+  --primary: hsl(207.3 88.7% 42.7%);
+  --primary-foreground: hsl(0 0% 100%);
+  --primary-dark: hsl(208.8 79.3% 39.6%);
+  --primary-light: hsl(206.8 87.8% 61.8%);
+  --secondary: hsl(217.2 32.6% 17.5%);
+  --secondary-foreground: hsl(210 40% 98%);
+  --muted: hsl(217.2 32.6% 17.5%);
+  --muted-foreground: hsl(215 20.2% 65.1%);
+  --accent: hsl(217.2 32.6% 17.5%);
+  --accent-foreground: hsl(210 40% 98%);
+  --destructive: hsl(0 62.8% 30.6%);
+  --destructive-foreground: hsl(210 40% 98%);
+  --border: hsl(217.2 32.6% 17.5%);
+  --input: hsl(217.2 32.6% 17.5%);
+  --ring: hsl(224.3 76.3% 48%);
+  --surface: hsl(222.2 84% 4.9%);
+  --success: hsl(122.4 39.4% 49.2%);
+  --error: hsl(0 84.2% 60.2%);
+  --text-primary: hsl(210 40% 98%);
+  --text-secondary: hsl(215 20.2% 65.1%);
+  --shadow-material: 0 2px 4px hsl(0 0% 0% / 0.25), 0 0 6px hsl(0 0% 0% / 0.15);
+  --shadow-material-lg: 0 8px 16px hsl(0 0% 0% / 0.35), 0 0 8px hsl(0 0% 0% / 0.20);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: var(--font-sans);
+  }
+
+  .surface {
+    background-color: var(--surface);
+  }
+
+  .text-primary {
+    color: var(--text-primary);
+  }
+
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+
+  .shadow-material {
+    box-shadow: var(--shadow-material);
+  }
+
+  .shadow-material-lg {
+    box-shadow: var(--shadow-material-lg);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer utilities {
+  .bg-surface {
+    background-color: var(--surface);
+  }
+
+  .bg-primary {
+    background-color: var(--primary);
+  }
+
+  .bg-primary-dark {
+    background-color: var(--primary-dark);
+  }
+
+  .bg-primary-light {
+    background-color: var(--primary-light);
+  }
+
+  .bg-success {
+    background-color: var(--success);
+  }
+
+  .bg-error {
+    background-color: var(--error);
+  }
+
+  .text-text-primary {
+    color: var(--text-primary);
+  }
+
+  .text-text-secondary {
+    color: var(--text-secondary);
+  }
+}
