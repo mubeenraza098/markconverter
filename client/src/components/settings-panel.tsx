@@ -1,11 +1,13 @@
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 interface ConversionSettings {
   cssFramework: "none" | "bootstrap" | "tailwind";
   codeHighlighting: "none" | "prism" | "highlight";
   theme: "default" | "github" | "minimal";
+  customUrl: string;
 }
 
 interface SettingsPanelProps {
@@ -24,7 +26,20 @@ export function SettingsPanel({ settings, onChange }: SettingsPanelProps) {
   return (
     <Card className="shadow-material p-4 mb-6" data-testid="card-settings-panel">
       <h3 className="text-lg font-medium text-text-primary mb-4">HTML Output Settings</h3>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div>
+          <Label className="block text-sm font-medium text-text-secondary mb-2">
+            Custom URL Name
+          </Label>
+          <Input
+            type="text"
+            value={settings.customUrl}
+            onChange={(e) => handleChange("customUrl", e.target.value)}
+            placeholder="babay"
+            className="w-full"
+            data-testid="input-custom-url"
+          />
+        </div>
         <div>
           <Label className="block text-sm font-medium text-text-secondary mb-2">
             CSS Framework

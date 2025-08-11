@@ -32,6 +32,7 @@ export const insertMarkdownFileSchema = createInsertSchema(markdownFiles).omit({
 
 export const markdownConversionSchema = z.object({
   content: z.string(),
+  customUrl: z.string().optional(),
   settings: z.object({
     cssFramework: z.enum(["none", "bootstrap", "tailwind"]).default("none"),
     codeHighlighting: z.enum(["none", "prism", "highlight"]).default("none"),

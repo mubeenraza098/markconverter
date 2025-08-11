@@ -14,6 +14,7 @@ interface ConversionSettings {
   cssFramework: "none" | "bootstrap" | "tailwind";
   codeHighlighting: "none" | "prism" | "highlight";
   theme: "default" | "github" | "minimal";
+  customUrl: string;
 }
 
 export default function MarkdownConverter() {
@@ -58,7 +59,8 @@ That's it! Start typing to see the magic happen.`);
   const [settings, setSettings] = useState<ConversionSettings>({
     cssFramework: "none",
     codeHighlighting: "none",
-    theme: "default"
+    theme: "default",
+    customUrl: "babay"
   });
   const [showSettings, setShowSettings] = useState(false);
   const [isDark, setIsDark] = useState(false);
@@ -69,7 +71,12 @@ That's it! Start typing to see the magic happen.`);
 
   const convertMutation = useMutation({
     mutationFn: async ({ content, settings }: { content: string; settings: ConversionSettings }) => {
-      const response = await apiRequest("POST", "/api/convert", { content, settings });
+      const { customUrl, ...otherSettings } = settings;
+      const response = await apiRequest("POST", "/api/convert", { 
+        content, 
+        customUrl: customUrl || undefined,
+        settings: otherSettings 
+      });
       return await response.json();
     },
     onSuccess: (data) => {

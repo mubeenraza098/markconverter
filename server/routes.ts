@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { markdownConversionSchema } from "@shared/schema";
+import { markdownConversionSchema, type MarkdownConversion } from "@shared/schema";
 import { marked } from "marked";
 import multer from "multer";
 
@@ -20,8 +20,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Convert markdown to HTML
   app.post("/api/convert", async (req, res) => {
     try {
-      const validatedData = markdownConversionSchema.parse(req.body);
-      const { content, settings = {} } = validatedData;
+      const validatedData: MarkdownConversion = markdownConversionSchema.parse(req.body);
+      const { content, customUrl, settings = {} } = validatedData;
 
       // Configure marked options
       marked.setOptions({
@@ -32,18 +32,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let htmlContent = marked(content);
 
       // Apply CSS framework if specified
-      if (settings.cssFramework && settings.cssFramework !== "none") {
-        htmlContent = wrapWithCSSFramework(htmlContent, settings.cssFramework);
+      if (settings?.cssFramework && settings.cssFramework !== "none") {
+        htmlContent = wrapWithCSSFramework(htmlContent, settings.cssFramework, customUrl);
       }
 
       // Apply code highlighting if specified
-      if (settings.codeHighlighting && settings.codeHighlighting !== "none") {
+      if (settings?.codeHighlighting && settings.codeHighlighting !== "none") {
         htmlContent = addCodeHighlighting(htmlContent, settings.codeHighlighting);
       }
 
       // Apply theme if specified
-      if (settings.theme && settings.theme !== "default") {
+      if (settings?.theme && settings.theme !== "default") {
         htmlContent = applyTheme(htmlContent, settings.theme);
+      }
+
+      // If no CSS framework was applied but custom URL is provided, wrap with basic HTML structure
+      if ((!settings?.cssFramework || settings.cssFramework === "none") && customUrl) {
+        htmlContent = wrapWithBasicHTML(htmlContent, customUrl);
       }
 
       res.json({ 
@@ -134,14 +139,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   return httpServer;
 }
 
-function wrapWithCSSFramework(html: string, framework: string): string {
+function wrapWithCSSFramework(html: string, framework: string, customUrl?: string): string {
+  const title = customUrl ? `${customUrl} - HTML` : "Converted Markdown";
   const frameworks = {
     bootstrap: `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Converted Markdown</title>
+    <title>${title}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="container mt-4">
@@ -153,7 +159,7 @@ function wrapWithCSSFramework(html: string, framework: string): string {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Converted Markdown</title>
+    <title>${title}</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="max-w-4xl mx-auto p-6">
@@ -162,6 +168,26 @@ function wrapWithCSSFramework(html: string, framework: string): string {
 </html>`
   };
   return frameworks[framework as keyof typeof frameworks] || html;
+}
+
+function wrapWithBasicHTML(html: string, customUrl: string): string {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${customUrl} - HTML</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; max-width: 65ch; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+      h1, h2, h3 { color: #333; }
+      code { background: #f5f5f5; padding: 0.1em 0.3em; border-radius: 3px; }
+      pre { background: #f5f5f5; padding: 1rem; overflow-x: auto; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    ${html}
+</body>
+</html>`;
 }
 
 function addCodeHighlighting(html: string, highlighter: string): string {
