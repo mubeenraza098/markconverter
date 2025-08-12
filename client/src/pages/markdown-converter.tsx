@@ -168,43 +168,40 @@ That's it! Start typing to see the magic happen.`);
   }, [markdown, settings]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
+    <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur-sm shadow-sm border-b border-slate-200/50 sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
-            <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 bg-gradient-to-r from-slate-900 to-slate-700 rounded-2xl flex items-center justify-center shadow-lg">
-                <i className="fas fa-markdown text-white text-xl"></i>
+      <header className="bg-white border-b border-gray-200">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center space-x-3">
+              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                <i className="fas fa-markdown text-white text-sm"></i>
               </div>
               <div>
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-slate-900 to-slate-600 bg-clip-text text-transparent">Mark2HTML</h1>
-                <p className="text-sm text-slate-500 font-medium">Markdown to HTML Converter</p>
+                <h1 className="text-lg font-semibold text-gray-900">Mark2HTML</h1>
               </div>
             </div>
             
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-2">
               {isMobile && (
-                <div className="flex bg-slate-100 rounded-xl p-1">
+                <div className="flex bg-gray-100 rounded-lg p-1">
                   <Button
                     variant={activeView === "editor" ? "default" : "ghost"}
                     size="sm"
                     onClick={() => setActiveView("editor")}
-                    className={`rounded-lg ${activeView === "editor" ? "bg-white shadow-sm" : "hover:bg-slate-200"}`}
+                    className={`text-xs ${activeView === "editor" ? "bg-white shadow-sm" : ""}`}
                     data-testid="button-view-editor"
                   >
                     <Edit className="h-4 w-4" />
-                    <span className="ml-1 hidden sm:inline">Edit</span>
                   </Button>
                   <Button
                     variant={activeView === "preview" ? "default" : "ghost"}
                     size="sm"
                     onClick={() => setActiveView("preview")}
-                    className={`rounded-lg ${activeView === "preview" ? "bg-white shadow-sm" : "hover:bg-slate-200"}`}
+                    className={`text-xs ${activeView === "preview" ? "bg-white shadow-sm" : ""}`}
                     data-testid="button-view-preview"
                   >
                     <Eye className="h-4 w-4" />
-                    <span className="ml-1 hidden sm:inline">Preview</span>
                   </Button>
                 </div>
               )}
@@ -213,20 +210,18 @@ That's it! Start typing to see the magic happen.`);
                 variant="ghost"
                 size="sm"
                 onClick={toggleTheme}
-                className="rounded-xl hover:bg-slate-100"
                 data-testid="button-toggle-theme"
               >
-                {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+                {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               </Button>
               
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={showHelp}
-                className="rounded-xl hover:bg-slate-100"
                 data-testid="button-show-help"
               >
-                <HelpCircle className="h-5 w-5" />
+                <HelpCircle className="h-4 w-4" />
               </Button>
             </div>
           </div>
@@ -234,7 +229,7 @@ That's it! Start typing to see the magic happen.`);
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-6xl mx-auto px-6 py-6">
         {/* Toolbar */}
         <Toolbar
           onFileUpload={handleFileUpload}
@@ -253,7 +248,7 @@ That's it! Start typing to see the magic happen.`);
         )}
 
         {/* Editor Container */}
-        <div className={`grid gap-8 h-[calc(100vh-320px)] ${
+        <div className={`grid gap-6 h-[calc(100vh-280px)] ${
           isMobile ? "grid-cols-1" : "grid-cols-1 lg:grid-cols-2"
         }`}>
           {/* Markdown Editor */}

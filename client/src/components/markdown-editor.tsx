@@ -22,19 +22,17 @@ export function MarkdownEditor({ value, onChange, isLoading }: MarkdownEditorPro
   }, [value]);
 
   return (
-    <Card className="overflow-hidden flex flex-col shadow-sm border-slate-200/50 bg-white/80 backdrop-blur-sm rounded-2xl">
-      <div className="bg-gradient-to-r from-slate-50 to-slate-100 px-6 py-4 border-b border-slate-200/50 flex items-center justify-between">
-        <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 bg-slate-800 rounded-lg flex items-center justify-center">
-            <i className="fab fa-markdown text-white text-sm"></i>
-          </div>
-          <span className="text-sm font-semibold text-slate-800">Markdown Editor</span>
+    <Card className="overflow-hidden flex flex-col border-gray-200 bg-white">
+      <div className="bg-gray-50 px-4 py-3 border-b border-gray-200 flex items-center justify-between">
+        <div className="flex items-center space-x-2">
+          <i className="fab fa-markdown text-gray-500"></i>
+          <span className="text-sm font-medium text-gray-900">Markdown</span>
           {isLoading && <Skeleton className="h-4 w-4 rounded-full" />}
         </div>
-        <div className="flex items-center space-x-3 text-xs font-medium text-slate-600">
-          <span data-testid="text-line-count" className="bg-slate-200/50 px-2 py-1 rounded-lg">{stats.lines} lines</span>
-          <span data-testid="text-word-count" className="bg-slate-200/50 px-2 py-1 rounded-lg">{stats.words} words</span>
-          <span data-testid="text-char-count" className="bg-slate-200/50 px-2 py-1 rounded-lg">{stats.chars} chars</span>
+        <div className="flex items-center space-x-4 text-xs text-gray-500">
+          <span data-testid="text-line-count">{stats.lines} lines</span>
+          <span data-testid="text-word-count">{stats.words} words</span>
+          <span data-testid="text-char-count">{stats.chars} chars</span>
         </div>
       </div>
       
@@ -42,7 +40,7 @@ export function MarkdownEditor({ value, onChange, isLoading }: MarkdownEditorPro
         <Textarea
           value={value}
           onChange={handleChange}
-          className="w-full h-full font-mono text-sm resize-none border-0 focus:ring-0 focus:outline-none rounded-none bg-transparent"
+          className="w-full h-full font-mono text-sm resize-none border-0 focus:ring-0 focus:outline-none rounded-none"
           placeholder={`# Welcome to Mark2HTML
 
 Type your Markdown here...
