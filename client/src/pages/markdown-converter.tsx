@@ -60,7 +60,7 @@ That's it! Start typing to see the magic happen.`);
     cssFramework: "none",
     codeHighlighting: "none",
     theme: "default",
-    customUrl: "babay"
+    customUrl: "MDconvert to HTML"
   });
   const [showSettings, setShowSettings] = useState(false);
   const [isDark, setIsDark] = useState(false);

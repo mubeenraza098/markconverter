@@ -36,11 +36,11 @@ export function SettingsPanel({ settings, onChange }: SettingsPanelProps) {
             type="text"
             value={settings.customUrl}
             onChange={(e) => handleChange("customUrl", e.target.value)}
-            placeholder="babay"
+            placeholder="MDconvert to HTML"
             className="w-full"
             data-testid="input-custom-url"
           />
-          <p className="text-xs text-gray-500 mt-1">Will show as "{settings.customUrl || 'babay'} - HTML"</p>
+          <p className="text-xs text-gray-500 mt-1">Will show as "{settings.customUrl || 'MDconvert to HTML'} - HTML"</p>
         </div>
 
         {/* CSS Framework Selection */}
