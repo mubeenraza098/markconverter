@@ -100,7 +100,7 @@ export function Toolbar({
   };
 
   return (
-    <Card className="shadow-material p-4 mb-6">
+    <Card className="shadow-sm border-slate-200/50 bg-white/50 backdrop-blur-sm rounded-2xl p-6 mb-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
         <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
           <Input
@@ -115,7 +115,7 @@ export function Toolbar({
           <Button
             onClick={handleUploadClick}
             disabled={uploadMutation.isPending}
-            className="bg-primary hover:bg-primary-dark text-white"
+            className="bg-slate-900 hover:bg-slate-800 text-white rounded-xl shadow-sm font-medium"
             data-testid="button-upload-file"
           >
             <Upload className="mr-2 h-4 w-4" />
@@ -123,8 +123,9 @@ export function Toolbar({
           </Button>
           
           <Button
-            variant="secondary"
+            variant="outline"
             onClick={onClear}
+            className="border-slate-200 hover:bg-slate-50 rounded-xl"
             data-testid="button-clear-editor"
           >
             <Trash2 className="mr-2 h-4 w-4" />
@@ -134,8 +135,9 @@ export function Toolbar({
         
         <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
           <Button
-            variant={showSettings ? "default" : "secondary"}
+            variant={showSettings ? "default" : "outline"}
             onClick={onToggleSettings}
+            className={`rounded-xl ${showSettings ? "bg-slate-900 text-white" : "border-slate-200 hover:bg-slate-50"}`}
             data-testid="button-toggle-settings"
           >
             <Settings className="mr-2 h-4 w-4" />
@@ -143,7 +145,7 @@ export function Toolbar({
           </Button>
           
           <Button
-            className="bg-success hover:bg-green-600 text-white"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-sm font-medium"
             onClick={onDownload}
             data-testid="button-download-html"
           >

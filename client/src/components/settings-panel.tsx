@@ -24,27 +24,28 @@ export function SettingsPanel({ settings, onChange }: SettingsPanelProps) {
   };
 
   return (
-    <Card className="shadow-material p-4 mb-6" data-testid="card-settings-panel">
-      <h3 className="text-lg font-medium text-text-primary mb-4">HTML Output Settings</h3>
+    <Card className="shadow-sm border-slate-200/50 bg-white/50 backdrop-blur-sm rounded-2xl p-6 mb-8" data-testid="card-settings-panel">
+      <h3 className="text-xl font-semibold text-slate-900 mb-6">HTML Output Settings</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Custom URL Name */}
-        <div>
-          <Label className="block text-sm font-medium text-text-secondary mb-2">
-            Custom URL Name
+        <div className="col-span-1 sm:col-span-2 lg:col-span-1">
+          <Label className="block text-sm font-semibold text-slate-700 mb-3">
+            HTML Title Name
           </Label>
           <Input
             type="text"
             value={settings.customUrl}
             onChange={(e) => handleChange("customUrl", e.target.value)}
-            placeholder="Enter custom URL name"
-            className="w-full"
+            placeholder="babay"
+            className="w-full bg-gradient-to-r from-blue-50 to-indigo-50 border-slate-200 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 rounded-xl"
             data-testid="input-custom-url"
           />
+          <p className="text-xs text-slate-500 mt-2 font-medium">Preview: "{settings.customUrl || 'babay'} - HTML"</p>
         </div>
 
         {/* CSS Framework Selection */}
         <div>
-          <Label className="block text-sm font-medium text-text-secondary mb-2">
+          <Label className="block text-sm font-semibold text-slate-700 mb-3">
             CSS Framework
           </Label>
           <Select
@@ -52,7 +53,7 @@ export function SettingsPanel({ settings, onChange }: SettingsPanelProps) {
             onValueChange={(value) => handleChange("cssFramework", value)}
             data-testid="select-css-framework"
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full rounded-xl border-slate-200 bg-white">
               <SelectValue placeholder="Select CSS framework" />
             </SelectTrigger>
             <SelectContent>

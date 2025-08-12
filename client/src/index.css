@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
 
 @tailwind base;
@@ -6,50 +6,50 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0 0% 100%);
-  --foreground: hsl(210 25% 7.8431%);
+  --background: hsl(0 0% 99%);
+  --foreground: hsl(224 71.4% 4.1%);
   --card: hsl(0 0% 100%);
-  --card-foreground: hsl(210 25% 7.8431%);
+  --card-foreground: hsl(224 71.4% 4.1%);
   --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(210 25% 7.8431%);
-  --primary: hsl(207.3 88.7% 42.7%);
-  --primary-foreground: hsl(0 0% 100%);
-  --primary-dark: hsl(208.8 79.3% 39.6%);
-  --primary-light: hsl(206.8 87.8% 61.8%);
-  --secondary: hsl(210 11.1% 26.1%);
-  --secondary-foreground: hsl(0 0% 100%);
-  --muted: hsl(210 40% 98%);
-  --muted-foreground: hsl(215.4 16.3% 46.9%);
-  --accent: hsl(210 40% 98%);
-  --accent-foreground: hsl(222.2 84% 4.9%);
+  --popover-foreground: hsl(224 71.4% 4.1%);
+  --primary: hsl(220.9 39.3% 11%);
+  --primary-foreground: hsl(210 20% 98%);
+  --primary-dark: hsl(220.9 39.3% 8%);
+  --primary-light: hsl(220.9 39.3% 15%);
+  --secondary: hsl(220 14.3% 95.9%);
+  --secondary-foreground: hsl(220.9 39.3% 11%);
+  --muted: hsl(220 14.3% 95.9%);
+  --muted-foreground: hsl(220 8.9% 46.1%);
+  --accent: hsl(220 14.3% 95.9%);
+  --accent-foreground: hsl(220.9 39.3% 11%);
   --destructive: hsl(0 84.2% 60.2%);
-  --destructive-foreground: hsl(210 40% 98%);
-  --border: hsl(214.3 31.8% 91.4%);
-  --input: hsl(214.3 31.8% 91.4%);
-  --ring: hsl(221.2 83.2% 53.3%);
-  --surface: hsl(210 40% 98%);
-  --success: hsl(122.4 39.4% 49.2%);
+  --destructive-foreground: hsl(210 20% 98%);
+  --border: hsl(220 13% 91%);
+  --input: hsl(220 13% 91%);
+  --ring: hsl(224 71.4% 4.1%);
+  --surface: hsl(220 43% 98%);
+  --success: hsl(142.1 76.2% 36.3%);
   --error: hsl(0 84.2% 60.2%);
-  --text-primary: hsl(210 24% 12.9%);
-  --text-secondary: hsl(215.4 16.3% 46.9%);
-  --font-sans: 'Roboto', system-ui, sans-serif;
+  --text-primary: hsl(224 71.4% 4.1%);
+  --text-secondary: hsl(220 8.9% 46.1%);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', Monaco, Consolas, monospace;
-  --radius: 0.5rem;
-  --shadow-material: 0 2px 4px hsl(210 25% 7.8431% / 0.12), 0 0 6px hsl(210 25% 7.8431% / 0.04);
-  --shadow-material-lg: 0 8px 16px hsl(210 25% 7.8431% / 0.15), 0 0 8px hsl(210 25% 7.8431% / 0.06);
+  --radius: 0.75rem;
+  --shadow-material: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
+  --shadow-material-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.1), 0 4px 6px -2px hsl(0 0% 0% / 0.05);
 }
 
 .dark {
-  --background: hsl(222.2 84% 4.9%);
+  --background: hsl(222.2 84% 4.1%);
   --foreground: hsl(210 40% 98%);
   --card: hsl(222.2 84% 4.9%);
   --card-foreground: hsl(210 40% 98%);
   --popover: hsl(222.2 84% 4.9%);
   --popover-foreground: hsl(210 40% 98%);
-  --primary: hsl(207.3 88.7% 42.7%);
-  --primary-foreground: hsl(0 0% 100%);
-  --primary-dark: hsl(208.8 79.3% 39.6%);
-  --primary-light: hsl(206.8 87.8% 61.8%);
+  --primary: hsl(210 40% 98%);
+  --primary-foreground: hsl(222.2 84% 4.1%);
+  --primary-dark: hsl(210 40% 95%);
+  --primary-light: hsl(217.2 32.6% 17.5%);
   --secondary: hsl(217.2 32.6% 17.5%);
   --secondary-foreground: hsl(210 40% 98%);
   --muted: hsl(217.2 32.6% 17.5%);
@@ -60,14 +60,14 @@
   --destructive-foreground: hsl(210 40% 98%);
   --border: hsl(217.2 32.6% 17.5%);
   --input: hsl(217.2 32.6% 17.5%);
-  --ring: hsl(224.3 76.3% 48%);
-  --surface: hsl(222.2 84% 4.9%);
-  --success: hsl(122.4 39.4% 49.2%);
+  --ring: hsl(212.7 26.8% 83.9%);
+  --surface: hsl(222.2 84% 4.1%);
+  --success: hsl(142.1 76.2% 36.3%);
   --error: hsl(0 84.2% 60.2%);
   --text-primary: hsl(210 40% 98%);
   --text-secondary: hsl(215 20.2% 65.1%);
-  --shadow-material: 0 2px 4px hsl(0 0% 0% / 0.25), 0 0 6px hsl(0 0% 0% / 0.15);
-  --shadow-material-lg: 0 8px 16px hsl(0 0% 0% / 0.35), 0 0 8px hsl(0 0% 0% / 0.20);
+  --shadow-material: 0 1px 2px 0 hsl(0 0% 0% / 0.1);
+  --shadow-material-lg: 0 25px 25px hsl(0 0% 0% / 0.15);
 }
 
 @layer base {
