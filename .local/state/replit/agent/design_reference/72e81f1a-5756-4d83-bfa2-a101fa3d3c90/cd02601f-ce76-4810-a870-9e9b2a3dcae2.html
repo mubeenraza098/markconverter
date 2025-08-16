@@ -1,0 +1,169 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark2HTML - Markdown to HTML Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1976D2',
+                        'primary-dark': '#1565C0',
+                        'primary-light': '#42A5F5',
+                        secondary: '#424242',
+                        surface: '#FAFAFA',
+                        success: '#4CAF50',
+                        error: '#F44336',
+                        'text-primary': '#212121',
+                        'text-secondary': '#757575'
+                    },
+                    fontFamily: {
+                        'mono': ['JetBrains Mono', 'Monaco', 'Consolas', 'monospace'],
+                        'sans': ['Roboto', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'material': '0 2px 4px rgba(0,0,0,0.12), 0 0 6px rgba(0,0,0,0.04)',
+                        'material-lg': '0 8px 16px rgba(0,0,0,0.15), 0 0 8px rgba(0,0,0,0.06)'
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-surface font-sans text-text-primary min-h-screen">
+    <!-- @COMPONENT: Header -->
+    <header class="bg-white shadow-material border-b border-gray-200 sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-markdown text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-medium text-text-primary">Mark2HTML</h1>
+                        <p class="text-xs text-text-secondary">Markdown to HTML Converter</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- @COMPONENT: ThemeToggle -->
+                    <button class="p-2 rounded-lg hover:bg-gray-100 transition-colors" data-event="click:toggleTheme">
+                        <i class="fas fa-moon text-text-secondary"></i>
+                    </button>
+                    
+                    <!-- @COMPONENT: HelpButton -->
+                    <button class="p-2 rounded-lg hover:bg-gray-100 transition-colors" data-event="click:showHelp">
+                        <i class="fas fa-question-circle text-text-secondary"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: MainContent -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <!-- @COMPONENT: Toolbar -->
+        <div class="bg-white rounded-lg shadow-material p-4 mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
+                    <!-- @COMPONENT: FileUpload -->
+                    <div class="relative">
+                        <input type="file" id="fileInput" accept=".md,.markdown,.txt" class="hidden" data-event="change:handleFileUpload">
+                        <label for="fileInput" class="inline-flex items-center px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors cursor-pointer shadow-sm">
+                            <i class="fas fa-upload mr-2"></i>
+                            Upload .md File
+                        </label>
+                    </div>
+                    
+                    <!-- @COMPONENT: ClearButton -->
+                    <button class="inline-flex items-center px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors shadow-sm" data-event="click:clearEditor">
+                        <i class="fas fa-trash mr-2"></i>
+                        Clear
+                    </button>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
+                    <!-- @COMPONENT: SettingsToggle -->
+                    <button class="inline-flex items-center px-4 py-2 bg-secondary text-white rounded-lg hover:bg-gray-600 transition-colors shadow-sm" data-event="click:toggleSettings">
+                        <i class="fas fa-cog mr-2"></i>
+                        Settings
+                    </button>
+                    
+                    <!-- @COMPONENT: DownloadButton -->
+                    <button class="inline-flex items-center px-4 py-2 bg-success text-white rounded-lg hover:bg-green-600 transition-colors shadow-sm" data-event="click:downloadHTML">
+                        <i class="fas fa-download mr-2"></i>
+                        Download HTML
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Toolbar -->
+
+        <!-- @COMPONENT: SettingsPanel -->
+        <div class="bg-white rounded-lg shadow-material p-4 mb-6 hidden" id="settingsPanel" data-mock="true">
+            <h3 class="text-lg font-medium text-text-primary mb-4">HTML Output Settings</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-text-secondary mb-2">CSS Framework</label>
+                    <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" data-bind="settings.cssFramework">
+                        <option value="none">None</option>
+                        <option value="bootstrap">Bootstrap</option>
+                        <option value="tailwind">Tailwind CSS</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-text-secondary mb-2">Code Highlighting</label>
+                    <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" data-bind="settings.codeHighlighting">
+                        <option value="none">None</option>
+                        <option value="prism">Prism.js</option>
+                        <option value="highlight">Highlight.js</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-text-secondary mb-2">Theme</label>
+                    <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" data-bind="settings.theme">
+                        <option value="default">Default</option>
+                        <option value="github">GitHub</option>
+                        <option value="minimal">Minimal</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: SettingsPanel -->
+
+        <!-- @COMPONENT: EditorContainer -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 h-[calc(100vh-280px)]">
+            <!-- @COMPONENT: MarkdownEditor -->
+            <div class="bg-white rounded-lg shadow-material overflow-hidden flex flex-col">
+                <div class="bg-gray-50 px-4 py-3 border-b border-gray-200 flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <i class="fab fa-markdown text-text-secondary"></i>
+                        <span class="text-sm font-medium text-text-primary">Markdown Input</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-xs text-text-secondary">
+                        <span data-bind="editor.lineCount">23 lines</span>
+                        <span>•</span>
+                        <span data-bind="editor.wordCount">156 words</span>
+                    </div>
+                </div>
+                
+                <div class="flex-1 relative">
+                    <textarea 
+                        class="w-full h-full p-4 font-mono text-sm resize-none border-0 focus:ring-0 focus:outline-none"
+                        placeholder="# Welcome to Mark2HTML
+
+Type your Markdown here...
+
+## Features
+- **Real-time preview**
+- *Live conversion*
+- Code blocks supported
+- And much more!
+
+```javascript
+console.log('Hello, World!');
