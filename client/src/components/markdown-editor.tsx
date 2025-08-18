@@ -2,7 +2,6 @@ import { useCallback, useMemo } from "react";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-
 interface MarkdownEditorProps {
   value: string;
   onChange: (value: string) => void;

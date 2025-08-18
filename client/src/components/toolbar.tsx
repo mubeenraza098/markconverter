@@ -5,6 +5,8 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { Upload, Trash2, Settings, Download } from "lucide-react";
+import { marked } from "marked";
+
 
 interface ToolbarProps {
   onFileUpload: (content: string, filename: string) => void;
@@ -25,47 +27,24 @@ export function Toolbar({
   const { toast } = useToast();
 
   // ✅ Vercel-safe: file ko text me read karo, phir /api/convert ko JSON bhejo
-  const uploadMutation = useMutation({
-    mutationFn: async (file: File) => {
-      // 1) Local read
-      const text = await file.text();
+ const uploadMutation = useMutation({
+  mutationFn: async (file: File) => {
+    // Read file locally
+    const text = await file.text();
+    // Client-side convert
+    const html = marked(text);
+    return { html, content: text, filename: file.name };
+  },
+  onSuccess: ({ html, content, filename }) => {
+    onFileUpload(content, filename); // editor me markdown set
+    // preview ko HTML dene ke liye (agar parent listen kar raha ho)
+    window.dispatchEvent(new CustomEvent("converted-html", { detail: { html } }));
+  },
+  onError: (err: any) => {
+    console.error("UPLOAD ERROR:", err);
+  },
+});
 
-      // 2) Convert API ko JSON body
-      const res = await fetch("/api/convert", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content: text }),
-      });
-
-      const data = await res.json();
-      if (!res.ok || !data?.success) {
-        throw new Error(data?.error || `Upload/convert failed (${res.status})`);
-      }
-
-      return { html: data.html as string, content: text, filename: file.name };
-    },
-    onSuccess: ({ html, content, filename }) => {
-      onFileUpload(content, filename);
-      toast({
-        title: "Converted",
-        description: `${filename} converted to HTML.`,
-      });
-      // NOTE: onFileUpload usually sets markdown in editor.
-      // If you need HTML in preview here, lift a callback from parent.
-      // Many apps pass a second callback; if you already have one, call it here.
-      // e.g., onHtmlConverted?.(html)
-      window.dispatchEvent(
-        new CustomEvent("converted-html", { detail: { html } })
-      );
-    },
-    onError: (err: any) => {
-      toast({
-        title: "Upload failed",
-        description: err?.message || "Could not upload/convert file.",
-        variant: "destructive",
-      });
-    },
-  });
 
   const handlePickFile = () => fileInputRef.current?.click();
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
