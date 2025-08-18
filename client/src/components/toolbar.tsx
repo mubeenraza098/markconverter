@@ -14,134 +14,110 @@ interface ToolbarProps {
   showSettings: boolean;
 }
 
-export function Toolbar({ 
-  onFileUpload, 
-  onClear, 
-  onDownload, 
-  onToggleSettings, 
-  showSettings 
+export function Toolbar({
+  onFileUpload,
+  onClear,
+  onDownload,
+  onToggleSettings,
+  showSettings,
 }: ToolbarProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
+  // ✅ Vercel-safe: file ko text me read karo, phir /api/convert ko JSON bhejo
   const uploadMutation = useMutation({
     mutationFn: async (file: File) => {
-      const formData = new FormData();
-      formData.append("file", file);
-      
-      const response = await fetch("/api/upload", {
+      // 1) Local read
+      const text = await file.text();
+
+      // 2) Convert API ko JSON body
+      const res = await fetch("/api/convert", {
         method: "POST",
-        body: formData,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: text }),
       });
-      
-      if (!response.ok) {
-        throw new Error(`Upload failed: ${response.statusText}`);
+
+      const data = await res.json();
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.error || `Upload/convert failed (${res.status})`);
       }
-      
-      return await response.json();
+
+      return { html: data.html as string, content: text, filename: file.name };
     },
-    onSuccess: (data) => {
-      if (data.success) {
-        onFileUpload(data.content, data.file.filename);
-      } else {
-        toast({
-          title: "Upload Error",
-          description: data.error,
-          variant: "destructive",
-        });
-      }
-    },
-    onError: (error) => {
+    onSuccess: ({ html, content, filename }) => {
+      onFileUpload(content, filename);
       toast({
-        title: "Upload Failed",
-        description: error.message,
+        title: "Converted",
+        description: `${filename} converted to HTML.`,
+      });
+      // NOTE: onFileUpload usually sets markdown in editor.
+      // If you need HTML in preview here, lift a callback from parent.
+      // Many apps pass a second callback; if you already have one, call it here.
+      // e.g., onHtmlConverted?.(html)
+      window.dispatchEvent(
+        new CustomEvent("converted-html", { detail: { html } })
+      );
+    },
+    onError: (err: any) => {
+      toast({
+        title: "Upload failed",
+        description: err?.message || "Could not upload/convert file.",
         variant: "destructive",
       });
-    }
+    },
   });
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePickFile = () => fileInputRef.current?.click();
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
-
-    // Validate file type
-    const validTypes = ['.md', '.markdown', '.txt'];
-    const ext = file.name.toLowerCase().substring(file.name.lastIndexOf('.'));
-    
-    if (!validTypes.includes(ext)) {
-      toast({
-        title: "Invalid File Type",
-        description: "Please select a .md, .markdown, or .txt file.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    // Validate file size (10MB max)
-    if (file.size > 10 * 1024 * 1024) {
-      toast({
-        title: "File Too Large",
-        description: "Please select a file smaller than 10MB.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    uploadMutation.mutate(file);
-    
-    // Reset input
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-  };
-
-  const handleUploadClick = () => {
-    fileInputRef.current?.click();
+    if (file) uploadMutation.mutate(file);
+    // reset input so same filename can be selected again
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   return (
-    <Card className="border-gray-200 bg-white p-4 mb-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-3 sm:space-y-0">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
+    <Card className="p-4 border border-gray-200">
+      <div className="flex flex-wrap items-center gap-3 justify-between">
+        <div className="flex items-center gap-3">
+          {/* Hidden file input */}
           <Input
             ref={fileInputRef}
             type="file"
             accept=".md,.markdown,.txt"
-            onChange={handleFileChange}
             className="hidden"
-            data-testid="input-file-upload"
+            onChange={handleInputChange}
+            data-testid="input-file"
           />
-          
+
           <Button
-            onClick={handleUploadClick}
-            disabled={uploadMutation.isPending}
+            onClick={handlePickFile}
             className="bg-blue-600 hover:bg-blue-700 text-white"
             data-testid="button-upload-file"
           >
             <Upload className="mr-2 h-4 w-4" />
-            {uploadMutation.isPending ? "Uploading..." : "Upload File"}
+            Upload File
           </Button>
-          
+
           <Button
-            variant="outline"
+            variant="secondary"
+            onClick={onToggleSettings}
+            data-testid="button-settings"
+          >
+            <Settings className="mr-2 h-4 w-4" />
+            {showSettings ? "Hide Settings" : "Settings"}
+          </Button>
+
+          <Button
+            variant="destructive"
             onClick={onClear}
-            data-testid="button-clear-editor"
+            data-testid="button-clear"
           >
             <Trash2 className="mr-2 h-4 w-4" />
             Clear
           </Button>
         </div>
-        
-        <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
-          <Button
-            variant={showSettings ? "default" : "outline"}
-            onClick={onToggleSettings}
-            data-testid="button-toggle-settings"
-          >
-            <Settings className="mr-2 h-4 w-4" />
-            Settings
-          </Button>
-          
+
+        <div className="flex items-center gap-3">
           <Button
             className="bg-green-600 hover:bg-green-700 text-white"
             onClick={onDownload}
