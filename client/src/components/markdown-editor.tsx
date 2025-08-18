@@ -23,29 +23,27 @@ export function MarkdownEditor({ value, onChange, isLoading, onHtmlConverted }: 
   }, [value]);
 
   // ✅ File Upload Handler
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
 
-    const text = await file.text();
+  const text = await file.text();
 
-    // Send content to API
-    const response = await fetch("/api/convert", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content: text }),
-    });
+  const response = await fetch("/api/convert", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ content: text }),
+  });
 
-    const data = await response.json();
-    if (data.success) {
-      onChange(text); // update editor with uploaded content
-      if (onHtmlConverted) {
-        onHtmlConverted(data.html); // send HTML to preview
-      }
-    } else {
-      alert("Upload failed: " + data.error);
-    }
-  };
+  const data = await response.json();
+  if (data.success) {
+    onChange(text); // editor me uploaded markdown ka text show karega
+    if (onHtmlConverted) onHtmlConverted(data.html); // preview me HTML render karega
+  } else {
+    alert("Upload failed: " + data.error);
+  }
+};
+
 
   return (
     <Card className="overflow-hidden p-4 space-y-3">
