@@ -35,13 +35,15 @@ const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     body: JSON.stringify({ content: text }),
   });
 
-  const data = await response.json();
-  if (data.success) {
-    onChange(text); // editor me uploaded markdown ka text show karega
-    if (onHtmlConverted) onHtmlConverted(data.html); // preview me HTML render karega
-  } else {
-    alert("Upload failed: " + data.error);
-  }
+const data = await response.json();
+console.log("API Response:", data);   // ✅ Debug ke liye log add kiya
+
+if (data.success) {
+  onChange(text); // editor me uploaded markdown ka text show karega
+  if (onHtmlConverted) onHtmlConverted(data.html); // preview me HTML render karega
+} else {
+  alert("Upload failed: " + data.error);
+}
 };
 
 

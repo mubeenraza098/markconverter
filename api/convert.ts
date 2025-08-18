@@ -2,7 +2,7 @@ import { marked } from "marked";
 
 export const config = {
   api: {
-    bodyParser: true, // JSON parsing allow
+    bodyParser: true,
   },
 };
 
@@ -22,7 +22,6 @@ export default function handler(req: any, res: any) {
     }
 
     const html = marked(content);
-
     return res.status(200).json({ success: true, html });
   } catch (err: any) {
     return res
