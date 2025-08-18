@@ -7,58 +7,69 @@ interface MarkdownEditorProps {
   value: string;
   onChange: (value: string) => void;
   isLoading?: boolean;
+  onHtmlConverted?: (html: string) => void; // ✅ New prop to pass converted HTML to preview
 }
 
-export function MarkdownEditor({ value, onChange, isLoading }: MarkdownEditorProps) {
+export function MarkdownEditor({ value, onChange, isLoading, onHtmlConverted }: MarkdownEditorProps) {
   const handleChange = useCallback((e: React.ChangeEvent<HTMLTextAreaElement>) => {
     onChange(e.target.value);
   }, [onChange]);
 
   const stats = useMemo(() => {
-    const lines = value.split('\n').length;
+    const lines = value.split("\n").length;
     const words = value.trim() ? value.trim().split(/\s+/).length : 0;
     const chars = value.length;
     return { lines, words, chars };
   }, [value]);
 
+  // ✅ File Upload Handler
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const text = await file.text();
+
+    // Send content to API
+    const response = await fetch("/api/convert", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ content: text }),
+    });
+
+    const data = await response.json();
+    if (data.success) {
+      onChange(text); // update editor with uploaded content
+      if (onHtmlConverted) {
+        onHtmlConverted(data.html); // send HTML to preview
+      }
+    } else {
+      alert("Upload failed: " + data.error);
+    }
+  };
+
   return (
-    <Card className="overflow-hidden flex flex-col border-gray-200 bg-white">
-      <div className="bg-gray-50 px-4 py-3 border-b border-gray-200 flex items-center justify-between">
-        <div className="flex items-center space-x-2">
-          <i className="fab fa-markdown text-gray-500"></i>
-          <span className="text-sm font-medium text-gray-900">Markdown</span>
-          {isLoading && <Skeleton className="h-4 w-4 rounded-full" />}
-        </div>
-        <div className="flex items-center space-x-4 text-xs text-gray-500">
-          <span data-testid="text-line-count">{stats.lines} lines</span>
-          <span data-testid="text-word-count">{stats.words} words</span>
-          <span data-testid="text-char-count">{stats.chars} chars</span>
-        </div>
-      </div>
-      
-      <div className="flex-1 relative">
+    <Card className="overflow-hidden p-4 space-y-3">
+      {/* ✅ Upload Button */}
+      <input
+        type="file"
+        accept=".md,.markdown,.txt"
+        onChange={handleFileUpload}
+        className="mb-3"
+      />
+
+      {isLoading ? (
+        <Skeleton className="h-64 w-full" />
+      ) : (
         <Textarea
           value={value}
           onChange={handleChange}
-          className="w-full h-full font-mono text-sm resize-none border-0 focus:ring-0 focus:outline-none rounded-none"
-          placeholder={`# Welcome to Mark2HTML
-
-Type your Markdown here...
-
-## Features
-- **Real-time preview**
-- *Live conversion*
-- Code blocks supported
-- And much more!
-
-\`\`\`javascript
-console.log('Hello, World!');
-\`\`\`
-
-### Important
-Start typing to see the magic happen!`}
-          data-testid="textarea-markdown-input"
+          placeholder="Type your Markdown here..."
+          className="h-64"
         />
+      )}
+
+      <div className="text-sm text-gray-500">
+        {stats.lines} lines · {stats.words} words · {stats.chars} chars
       </div>
     </Card>
   );
