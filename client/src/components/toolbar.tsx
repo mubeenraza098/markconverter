@@ -55,10 +55,11 @@ export function Toolbar({
   };
 
   return (
-    <Card className="p-4 border border-gray-200">
-      <div className="flex flex-wrap items-center gap-3 justify-between">
-        <div className="flex items-center gap-3">
-          {/* Hidden file input */}
+     <Card className="p-4 border border-gray-200">
+      {/* Mobile: column; Desktop: EXACT row with space-between */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+        {/* LEFT GROUP (Upload / Settings / Clear) */}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
           <Input
             ref={fileInputRef}
             type="file"
@@ -70,8 +71,9 @@ export function Toolbar({
 
           <Button
             onClick={handlePickFile}
-            className="bg-blue-600 hover:bg-blue-700 text-white"
+            className="bg-blue-600 hover:bg-blue-700 text-white w-full sm:w-auto"
             data-testid="button-upload-file"
+            aria-label="Upload Markdown file"
           >
             <Upload className="mr-2 h-4 w-4" />
             Upload File
@@ -81,6 +83,9 @@ export function Toolbar({
             variant="secondary"
             onClick={onToggleSettings}
             data-testid="button-settings"
+            className="w-full sm:w-auto"
+            aria-pressed={showSettings}
+            aria-label="Toggle settings"
           >
             <Settings className="mr-2 h-4 w-4" />
             {showSettings ? "Hide Settings" : "Settings"}
@@ -90,17 +95,21 @@ export function Toolbar({
             variant="destructive"
             onClick={onClear}
             data-testid="button-clear"
+            className="w-full sm:w-auto"
+            aria-label="Clear editor"
           >
             <Trash2 className="mr-2 h-4 w-4" />
             Clear
           </Button>
         </div>
 
-        <div className="flex items-center gap-3">
+        {/* RIGHT GROUP (Download stays to the far right on desktop) */}
+        <div className="flex sm:ml-auto">
           <Button
-            className="bg-green-600 hover:bg-green-700 text-white"
+            className="bg-green-600 hover:bg-green-700 text-white w-full sm:w-auto"
             onClick={onDownload}
             data-testid="button-download-html"
+            aria-label="Download HTML"
           >
             <Download className="mr-2 h-4 w-4" />
             Download

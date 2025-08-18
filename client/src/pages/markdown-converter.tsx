@@ -248,7 +248,7 @@ That's it! Start typing to see the magic happen.`);
         )}
 
         {/* Editor Container */}
-        <div className={`grid gap-6 h-[calc(100vh-280px)] ${
+        <div className={`grid mt-4 gap-6 h-[calc(100vh-280px)] ${
           isMobile ? "grid-cols-1" : "grid-cols-1 lg:grid-cols-2"
         }`}>
           {/* Markdown Editor */}
